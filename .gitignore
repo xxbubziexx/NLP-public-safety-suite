@@ -1,0 +1,86 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.eggs/
+dist/
+build/
+pip-wheel-metadata/
+
+# Testing / tooling
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.idea/
+.vscode/
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Model checkpoints (configs/tokenizers may still be tracked)
+*.safetensors
+pytorch_model.bin
+model.ckpt
+*.pt
+*.pth
+
+# Logs & local env
+*.log
+.env
+.env.*
+
+# Personal / local-only content (keep out of GitHub)
+data/
+personal/
+private/
+scratch/
+.local/
+
+# Generated datasets & training corpora (JSONL is always treated as local data)
+*.jsonl
+dataset_generator/custom_config.json
+# Raw transcript dumps at repo root (exceptions: standard repo text files)
+/*.txt
+!requirements.txt
+!LICENSE.txt
+!CONTRIBUTING.txt
+
+# Tabular exports / spreadsheets (often contain transcripts or labels)
+*.csv
+*.tsv
+*.xlsx
+*.xls
+
+# Credentials & keys
+*.pem
+*.key
+*credentials*
+secrets.yaml
+secrets.yml
+secrets.json
+
+# Local overrides (optional naming convention)
+*_local.*
+*_private.*
+models/*
+# Windows
+desktop.ini

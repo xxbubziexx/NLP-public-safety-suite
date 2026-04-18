@@ -1,0 +1,12 @@
+# Core training & inference
+torch>=2.2
+transformers>=4.36
+datasets>=2.16
+accelerate>=0.26
+
+# Apps
+flask>=3.0
+streamlit>=1.28
+
+# Optional: synthetic dataset GUI (dataset_generator/)
+PyQt6>=6.6

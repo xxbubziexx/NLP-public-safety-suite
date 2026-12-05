@@ -273,58 +273,84 @@ def main():
     # ---- Tab 3: Train ----
     tab3 = ttk.Frame(notebook, padding=8)
     notebook.add(tab3, text="Train")
-    ttk.Label(tab3, text="Train NER model (train_ner.py)").pack(anchor=tk.W)
+    ttk.Label(tab3, text="Train Multi-Task ModernBERT model (train_ner.py)").pack(anchor=tk.W)
     f5 = ttk.Frame(tab3)
     f5.pack(fill=tk.X, pady=2)
     ttk.Label(f5, text="Data:", width=8).pack(side=tk.LEFT)
     ent_data = ttk.Entry(f5, width=45)
-    ent_data.insert(0, str(project_root / "all_train.jsonl"))
+    ent_data.insert(0, str(project_root / "dataset_generator" / "output.jsonl"))
     ent_data.pack(side=tk.LEFT, fill=tk.X, expand=True, padx=2)
     ttk.Button(f5, text="…", command=lambda: ent_data.delete(0, tk.END) or ent_data.insert(0, filedialog.askopenfilename(filetypes=[("JSONL", "*.jsonl")]) or ent_data.get())).pack(side=tk.LEFT)
     f6 = ttk.Frame(tab3)
     f6.pack(fill=tk.X, pady=2)
     ttk.Label(f6, text="Output:", width=8).pack(side=tk.LEFT)
     ent_out_model = ttk.Entry(f6, width=45)
-    ent_out_model.insert(0, str(project_root / "models" / "incident_ner"))
+    ent_out_model.insert(0, str(project_root / "models" / "incident_modernbert_multitask"))
     ent_out_model.pack(side=tk.LEFT, fill=tk.X, expand=True, padx=2)
     ttk.Button(f6, text="…", command=lambda: ent_out_model.delete(0, tk.END) or ent_out_model.insert(0, filedialog.askdirectory() or ent_out_model.get())).pack(side=tk.LEFT)
+    f_base = ttk.Frame(tab3)
+    f_base.pack(fill=tk.X, pady=2)
+    ttk.Label(f_base, text="Base:", width=8).pack(side=tk.LEFT)
+    ent_base_model = ttk.Entry(f_base, width=45)
+    ent_base_model.insert(0, "answerdotai/ModernBERT-base")
+    ent_base_model.pack(side=tk.LEFT, fill=tk.X, expand=True, padx=2)
     f7 = ttk.Frame(tab3)
     f7.pack(fill=tk.X, pady=2)
     ttk.Label(f7, text="Epochs:", width=8).pack(side=tk.LEFT)
     ent_epochs = ttk.Entry(f7, width=6)
-    ent_epochs.insert(0, "3")
+    ent_epochs.insert(0, "5")
     ent_epochs.pack(side=tk.LEFT, padx=2)
+    ttk.Label(f7, text="Max len:").pack(side=tk.LEFT, padx=(8, 2))
+    ent_maxlen = ttk.Entry(f7, width=6)
+    ent_maxlen.insert(0, "512")
+    ent_maxlen.pack(side=tk.LEFT, padx=2)
+    ttk.Label(f7, text="Precision:").pack(side=tk.LEFT, padx=(8, 2))
+    var_precision = tk.StringVar(value="bf16")
+    cmb_precision = ttk.Combobox(f7, textvariable=var_precision, values=["bf16", "fp16", "fp32"], state="readonly", width=6)
+    cmb_precision.pack(side=tk.LEFT, padx=2)
     log3 = scrolledtext.ScrolledText(tab3, height=12, width=70)
     log3.pack(fill=tk.BOTH, expand=True, pady=4)
     def do_train():
         data = ent_data.get().strip()
         out = ent_out_model.get().strip()
+        base_model = ent_base_model.get().strip() or "answerdotai/ModernBERT-base"
         if not data or not out:
             messagebox.showwarning("Missing paths", "Set data and output.")
             return
         try:
-            epochs = int(ent_epochs.get().strip() or "3")
+            epochs = int(ent_epochs.get().strip() or "5")
         except ValueError:
-            epochs = 3
+            epochs = 5
+        try:
+            max_len = int(ent_maxlen.get().strip() or "512")
+        except ValueError:
+            max_len = 512
         cmd = [
             sys.executable,
             str(project_root / "train_ner.py"),
             "--data", data,
             "--output", out,
+            "--model-name", base_model,
             "--epochs", str(epochs),
+            "--max-length", str(max_len),
         ]
+        prec = var_precision.get()
+        if prec == "bf16":
+            cmd.append("--bf16")
+        elif prec == "fp16":
+            cmd.append("--fp16")
         run_cmd(cmd, log3, cwd=project_root)
     ttk.Button(tab3, text="Start training", command=do_train).pack(anchor=tk.W)
 
     # ---- Tab 4: Run API ----
     tab4 = ttk.Frame(notebook, padding=8)
     notebook.add(tab4, text="API")
-    ttk.Label(tab4, text="Run NER API for Doccano auto-labeling (Flask)").pack(anchor=tk.W)
+    ttk.Label(tab4, text="Run NER + Sequence Classification API (Flask)").pack(anchor=tk.W)
     f8 = ttk.Frame(tab4)
     f8.pack(fill=tk.X, pady=4)
     ttk.Label(f8, text="Model:", width=8).pack(side=tk.LEFT)
     ent_model = ttk.Entry(f8, width=40)
-    ent_model.insert(0, str(project_root / "models" / "incident_ner"))
+    ent_model.insert(0, str(project_root / "models" / "incident_modernbert_multitask"))
     ent_model.pack(side=tk.LEFT, fill=tk.X, expand=True, padx=2)
     ttk.Button(f8, text="…", command=lambda: ent_model.delete(0, tk.END) or ent_model.insert(0, filedialog.askdirectory() or ent_model.get())).pack(side=tk.LEFT)
     f9 = ttk.Frame(tab4)

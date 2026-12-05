@@ -1,20 +1,102 @@
 {
   "metadata": {
-    "version": 1
+    "version": 2
+  },
+  "seq_labels": [
+    "INITIAL_DISPATCH",
+    "DISPATCH_TO_UNIT",
+    "UNIT_TO_DISPATCH",
+    "UNIT_ACKNOWLEDGE",
+    "NOISE_OR_GARBLED",
+    "UNIT_TO_UNIT"
+  ],
+  "seq_label_weights": {
+    "INITIAL_DISPATCH": 1.0,
+    "DISPATCH_TO_UNIT": 1.0,
+    "UNIT_TO_DISPATCH": 1.0,
+    "UNIT_ACKNOWLEDGE": 1.0,
+    "NOISE_OR_GARBLED": 1.0,
+    "UNIT_TO_UNIT": 1.0
   },
   "locations": [
     "US 67 at Maple Street",
-    "147 Redbud Street",
-    "1204 Airport Road",
+    "Walmart on 21",
+    "QuikTrip on Highway 67",
+    "North High School",
+    "Mile marker 142",
     "Dollar General in Old Mines",
-    "Circle K at 1015 Highway K",
-    "10233 Male Lane",
+    "Circle K at Highway K",
     "Joe Lane near Lake Timberline",
     "13,000 block Highway T",
-    "McDonalds on St. Cat Street",
+    "McDonalds on St. Cat Street"
+  ],
+  "addresses": [
+    "147 Redbud Street",
+    "10233 Male Lane",
+    "4014 Season Drive",
     "202 North Alexander Avenue",
     "706 Hilltop Place Drive",
-    "4014 Season Drive, nearest cross Perine Road"
+    "1204 Airport Road",
+    "1015 Highway K",
+    "13 Joe Lane",
+    "450 Park Drive",
+    "892 Main Street",
+    "3366 County Road 218"
+  ],
+  "statuses": [
+    "en route",
+    "enroute",
+    "in service",
+    "on scene",
+    "clear",
+    "staging",
+    "returning to quarters",
+    "out of service",
+    "at station",
+    "in quarters"
+  ],
+  "custom_banks": {},
+  "noise_templates": [
+    {
+      "text": "Thank you for watching.",
+      "seq_label": "NOISE_OR_GARBLED",
+      "ner_labeled": true
+    },
+    {
+      "text": "Thanks for watching, please subscribe.",
+      "seq_label": "NOISE_OR_GARBLED",
+      "ner_labeled": true
+    },
+    {
+      "text": "[static]",
+      "seq_label": "NOISE_OR_GARBLED",
+      "ner_labeled": true
+    },
+    {
+      "text": "uh... ... copy...",
+      "seq_label": "NOISE_OR_GARBLED",
+      "ner_labeled": true
+    },
+    {
+      "text": "Subtitles by the Amara.org community",
+      "seq_label": "NOISE_OR_GARBLED",
+      "ner_labeled": true
+    },
+    {
+      "text": "...",
+      "seq_label": "NOISE_OR_GARBLED",
+      "ner_labeled": true
+    },
+    {
+      "text": "you",
+      "seq_label": "NOISE_OR_GARBLED",
+      "ner_labeled": true
+    },
+    {
+      "text": "static break up say again last transmission",
+      "seq_label": "NOISE_OR_GARBLED",
+      "ner_labeled": true
+    }
   ],
   "prefix_groups": {
     "pd": {
@@ -23,112 +105,73 @@
       "unit_count_min": 1,
       "unit_count_max": 4,
       "tail_pool": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11,
-        12,
-        13,
-        14,
-        15,
-        16,
-        17,
-        18,
-        19,
-        20,
-        21,
-        22,
-        23,
-        24,
-        25,
-        26,
-        27,
-        28,
-        29,
-        30,
-        31,
-        32,
-        33,
-        34,
-        35,
-        36,
-        37,
-        38,
-        39,
-        40,
-        41,
-        42,
-        43,
-        44,
-        45,
-        46,
-        47,
-        48,
-        49,
-        50,
-        51,
-        52,
-        53,
-        54,
-        55,
-        56,
-        57,
-        58,
-        59,
-        60,
-        61,
-        62,
-        63,
-        64,
-        65,
-        66,
-        67,
-        68,
-        69,
-        70,
-        71,
-        72,
-        73,
-        74,
-        75,
-        76,
-        77,
-        78,
-        79,
-        80,
-        81,
-        82,
-        83,
-        84,
-        85,
-        86,
-        87,
-        88,
-        89,
-        90,
-        91,
-        92,
-        93,
-        94,
-        95,
-        96,
-        97,
-        98,
-        99
+        0, 1, 2, 3, 4, 5, 6, 7, 8, 9,
+        10, 11, 12, 13, 14, 15, 16, 17, 18, 19,
+        20, 21, 22, 23, 24, 25, 26, 27, 28, 29,
+        30, 31, 32, 33, 34, 35, 36, 37, 38, 39,
+        40, 41, 42, 43, 44, 45, 46, 47, 48, 49,
+        50, 51, 52, 53, 54, 55, 56, 57, 58, 59,
+        60, 61, 62, 63, 64, 65, 66, 67, 68, 69,
+        70, 71, 72, 73, 74, 75, 76, 77, 78, 79,
+        80, 81, 82, 83, 84, 85, 86, 87, 88, 89,
+        90, 91, 92, 93, 94, 95, 96, 97, 98, 99
       ],
       "templates": [
-        "{units} copy a {event_type} at {location}.",
-        "Central {units} check your MDT for {event_type} at {location}.",
-        "{units} respond to a {event_type} at {location}.",
-        "{units} clear, you'll be out with a {event_type} at {location}."
+        {
+          "text": "{units} respond to a {event_type} at {address} nearest cross {location}.",
+          "seq_label": "INITIAL_DISPATCH",
+          "ner_labeled": true
+        },
+        {
+          "text": "Central {units} check your MDT for {event_type} at {location}.",
+          "seq_label": "INITIAL_DISPATCH",
+          "ner_labeled": true
+        },
+        {
+          "text": "As of {time}, {units} respond to {event_type} at {address}.",
+          "seq_label": "INITIAL_DISPATCH",
+          "ner_labeled": true
+        },
+        {
+          "text": "{units} that's clear, you've been attached to the {event_type} at {address}.",
+          "seq_label": "DISPATCH_TO_UNIT",
+          "ner_labeled": true
+        },
+        {
+          "text": "{units} Central, copy {status} at {time}.",
+          "seq_label": "DISPATCH_TO_UNIT",
+          "ner_labeled": true
+        },
+        {
+          "text": "Central {units}, show me {status} at {address} for {event_type}.",
+          "seq_label": "UNIT_TO_DISPATCH",
+          "ner_labeled": true
+        },
+        {
+          "text": "{units} Central, I'm {status} from {location} at {time}.",
+          "seq_label": "UNIT_TO_DISPATCH",
+          "ner_labeled": true
+        },
+        {
+          "text": "{units} 10-4, {status}.",
+          "seq_label": "UNIT_ACKNOWLEDGE",
+          "ner_labeled": true
+        },
+        {
+          "text": "{units} copy.",
+          "seq_label": "UNIT_ACKNOWLEDGE",
+          "ner_labeled": true
+        },
+        {
+          "text": "{units} to {units}, go ahead on tac.",
+          "seq_label": "UNIT_TO_UNIT",
+          "ner_labeled": true
+        },
+        {
+          "text": "{units} from {units}, are you {status} at {location} yet?",
+          "seq_label": "UNIT_TO_UNIT",
+          "ner_labeled": true
+        }
       ],
       "event_types": [
         "traffic stop",
@@ -138,144 +181,71 @@
         "possible trespass"
       ],
       "prefix_items": [
-        {
-          "name": "Farmington Police",
-          "prefix_base": 100,
-          "enabled": true
-        },
-        {
-          "name": "Park Hills Police",
-          "prefix_base": 200,
-          "enabled": true
-        },
-        {
-          "name": "Bonne Terre Police",
-          "prefix_base": 300,
-          "enabled": true
-        },
-        {
-          "name": "Desloge Police",
-          "prefix_base": 400,
-          "enabled": true
-        },
-        {
-          "name": "Leadington Police",
-          "prefix_base": 500,
-          "enabled": true
-        }
+        { "name": "Farmington Police", "prefix_base": 100, "enabled": true },
+        { "name": "Park Hills Police", "prefix_base": 200, "enabled": true },
+        { "name": "Bonne Terre Police", "prefix_base": 300, "enabled": true },
+        { "name": "Desloge Police", "prefix_base": 400, "enabled": true },
+        { "name": "Leadington Police", "prefix_base": 500, "enabled": true }
       ]
     },
     "fire": {
       "enabled": true,
       "key": "fire",
-      "unit_count_min": 3,
-      "unit_count_max": 7,
+      "unit_count_min": 1,
+      "unit_count_max": 5,
       "tail_pool": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11,
-        12,
-        13,
-        14,
-        15,
-        16,
-        17,
-        18,
-        19,
-        20,
-        21,
-        22,
-        23,
-        24,
-        25,
-        26,
-        27,
-        28,
-        29,
-        30,
-        31,
-        32,
-        33,
-        34,
-        35,
-        36,
-        37,
-        38,
-        39,
-        40,
-        41,
-        42,
-        43,
-        44,
-        45,
-        46,
-        47,
-        48,
-        49,
-        50,
-        51,
-        52,
-        53,
-        54,
-        55,
-        56,
-        57,
-        58,
-        59,
-        60,
-        61,
-        62,
-        63,
-        64,
-        65,
-        66,
-        67,
-        68,
-        69,
-        70,
-        71,
-        72,
-        73,
-        74,
-        75,
-        76,
-        77,
-        78,
-        79,
-        80,
-        81,
-        82,
-        83,
-        84,
-        85,
-        86,
-        87,
-        88,
-        89,
-        90,
-        91,
-        92,
-        93,
-        94,
-        95,
-        96,
-        97,
-        98,
-        99
+        0, 1, 2, 3, 4, 5, 6, 7, 8, 9,
+        10, 11, 12, 13, 14, 15, 16, 17, 18, 19,
+        20, 21, 22, 23, 24, 25, 26, 27, 28, 29,
+        30, 31, 32, 33, 34, 35, 36, 37, 38, 39,
+        40, 41, 42, 43, 44, 45, 46, 47, 48, 49,
+        50, 51, 52, 53, 54, 55, 56, 57, 58, 59,
+        60, 61, 62, 63, 64, 65, 66, 67, 68, 69,
+        70, 71, 72, 73, 74, 75, 76, 77, 78, 79,
+        80, 81, 82, 83, 84, 85, 86, 87, 88, 89,
+        90, 91, 92, 93, 94, 95, 96, 97, 98, 99
       ],
       "templates": [
-        "{units} responding for a {event_type} at {location}.",
-        "{units} on scene of a {event_type} at {location}.",
-        "{units} respond to a {event_type} at {location}."
+        {
+          "text": "At {time} {units} dispatched for a {event_type} at {address} near {location}.",
+          "seq_label": "INITIAL_DISPATCH",
+          "ner_labeled": true
+        },
+        {
+          "text": "{units} responding for a {event_type} at {address}.",
+          "seq_label": "INITIAL_DISPATCH",
+          "ner_labeled": true
+        },
+        {
+          "text": "Command, {units} {status} at {time}.",
+          "seq_label": "UNIT_TO_DISPATCH",
+          "ner_labeled": true
+        },
+        {
+          "text": "{units} on scene at {address} for {event_type}; supply line from {location}.",
+          "seq_label": "UNIT_TO_DISPATCH",
+          "ner_labeled": true
+        },
+        {
+          "text": "{units} Central, show all units {status} from {location} at {time}.",
+          "seq_label": "UNIT_TO_DISPATCH",
+          "ner_labeled": true
+        },
+        {
+          "text": "{units} copy, {status}.",
+          "seq_label": "UNIT_ACKNOWLEDGE",
+          "ner_labeled": true
+        },
+        {
+          "text": "{units} Central copies {status} at {time}.",
+          "seq_label": "DISPATCH_TO_UNIT",
+          "ner_labeled": true
+        },
+        {
+          "text": "{units} to {units}, pull past {address} and stage at {location}.",
+          "seq_label": "UNIT_TO_UNIT",
+          "ner_labeled": true
+        }
       ],
       "event_types": [
         "residential structure fire",
@@ -284,31 +254,11 @@
         "CO alarm"
       ],
       "prefix_items": [
-        {
-          "name": "Bismarck Fire",
-          "prefix_base": 31,
-          "enabled": true
-        },
-        {
-          "name": "Bonne Terre Fire",
-          "prefix_base": 32,
-          "enabled": true
-        },
-        {
-          "name": "Desloge Fire",
-          "prefix_base": 33,
-          "enabled": true
-        },
-        {
-          "name": "Big River Fire",
-          "prefix_base": 34,
-          "enabled": true
-        },
-        {
-          "name": "Farmington Fire",
-          "prefix_base": 36,
-          "enabled": true
-        }
+        { "name": "Bismarck Fire", "prefix_base": 31, "enabled": true },
+        { "name": "Bonne Terre Fire", "prefix_base": 32, "enabled": true },
+        { "name": "Desloge Fire", "prefix_base": 33, "enabled": true },
+        { "name": "Big River Fire", "prefix_base": 34, "enabled": true },
+        { "name": "Farmington Fire", "prefix_base": 36, "enabled": true }
       ]
     },
     "ems": {
@@ -317,111 +267,48 @@
       "unit_count_min": 1,
       "unit_count_max": 3,
       "tail_pool": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11,
-        12,
-        13,
-        14,
-        15,
-        16,
-        17,
-        18,
-        19,
-        20,
-        21,
-        22,
-        23,
-        24,
-        25,
-        26,
-        27,
-        28,
-        29,
-        30,
-        31,
-        32,
-        33,
-        34,
-        35,
-        36,
-        37,
-        38,
-        39,
-        40,
-        41,
-        42,
-        43,
-        44,
-        45,
-        46,
-        47,
-        48,
-        49,
-        50,
-        51,
-        52,
-        53,
-        54,
-        55,
-        56,
-        57,
-        58,
-        59,
-        60,
-        61,
-        62,
-        63,
-        64,
-        65,
-        66,
-        67,
-        68,
-        69,
-        70,
-        71,
-        72,
-        73,
-        74,
-        75,
-        76,
-        77,
-        78,
-        79,
-        80,
-        81,
-        82,
-        83,
-        84,
-        85,
-        86,
-        87,
-        88,
-        89,
-        90,
-        91,
-        92,
-        93,
-        94,
-        95,
-        96,
-        97,
-        98,
-        99
+        0, 1, 2, 3, 4, 5, 6, 7, 8, 9,
+        10, 11, 12, 13, 14, 15, 16, 17, 18, 19,
+        20, 21, 22, 23, 24, 25, 26, 27, 28, 29,
+        30, 31, 32, 33, 34, 35, 36, 37, 38, 39,
+        40, 41, 42, 43, 44, 45, 46, 47, 48, 49,
+        50, 51, 52, 53, 54, 55, 56, 57, 58, 59,
+        60, 61, 62, 63, 64, 65, 66, 67, 68, 69,
+        70, 71, 72, 73, 74, 75, 76, 77, 78, 79,
+        80, 81, 82, 83, 84, 85, 86, 87, 88, 89,
+        90, 91, 92, 93, 94, 95, 96, 97, 98, 99
       ],
       "templates": [
-        "{units} for an {event_type} at {location}.",
-        "{units} responding to a {event_type} at {location}.",
-        "{units} enroute to a {event_type} near {location}."
+        {
+          "text": "{units} for a {event_type} at {address}, paged {time}.",
+          "seq_label": "INITIAL_DISPATCH",
+          "ner_labeled": true
+        },
+        {
+          "text": "{units} responding to a {event_type} near {location}.",
+          "seq_label": "INITIAL_DISPATCH",
+          "ner_labeled": true
+        },
+        {
+          "text": "Medic {units}, Central copies {status} at {time}.",
+          "seq_label": "DISPATCH_TO_UNIT",
+          "ner_labeled": true
+        },
+        {
+          "text": "Central, Medic {units} {status} at {address}.",
+          "seq_label": "UNIT_TO_DISPATCH",
+          "ner_labeled": true
+        },
+        {
+          "text": "Medic {units} copy, enroute.",
+          "seq_label": "UNIT_ACKNOWLEDGE",
+          "ner_labeled": true
+        },
+        {
+          "text": "{units} to {units}, meet us at {location} for lift assist.",
+          "seq_label": "UNIT_TO_UNIT",
+          "ner_labeled": true
+        }
       ],
       "event_types": [
         "unconscious subject",
@@ -431,18 +318,9 @@
         "hemorrhage"
       ],
       "prefix_items": [
-        {
-          "name": "St Francois EMS day",
-          "prefix_base": 51,
-          "enabled": true
-        },
-        {
-          "name": "St Francois EMS night",
-          "prefix_base": 52,
-          "enabled": true
-        }
+        { "name": "St Francois EMS day", "prefix_base": 51, "enabled": true },
+        { "name": "St Francois EMS night", "prefix_base": 52, "enabled": true }
       ]
     }
   }
 }
-
